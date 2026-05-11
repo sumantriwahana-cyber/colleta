@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Colleta Skincare - Brightly Hydration Series</title>
+  
+  <!-- ✨ FAVICON LOGO COLLETA -->
+  <link rel="icon" type="image/jpg" href="https://i.ibb.co.com/20gkybCf/logo.jpg">
+  <link rel="apple-touch-icon" href="https://i.ibb.co.com/20gkybCf/logo.jpg">
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+    html { scroll-behavior: smooth; }
+    body { background: #fff8fb; color: #333; overflow-x: hidden; }
+
+    /* ===== NAVBAR DENGAN LOGO ===== */
+    nav {
+      position: sticky; top: 0; width: 100%;
+      background: white; padding: 15px 10%;
+      display: flex; justify-content: space-between; align-items: center;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.06); z-index: 1000;
+    }
+    .nav-logo {
+      display: flex; align-items: center; gap: 12px;
+      text-decoration: none;
+    }
+    .nav-logo img {
+      width: 55px; height: 55px;
+      border-radius: 50%;
+      object-fit: cover;
+      box-shadow: 0 4px 12px rgba(255, 79, 135, 0.2);
+      transition: 0.3s;
+    }
+    .nav-logo:hover img {
+      transform: scale(1.05);
+      box-shadow: 0 6px 16px rgba(255, 79, 135, 0.3);
+    }
+    .nav-logo h2 {
+      color: #ff4f87;
+      font-size: 26px;
+      font-weight: 700;
+    }
+    nav ul { display: flex; gap: 25px; list-style: none; }
+    nav ul li a { text-decoration: none; color: #444; font-weight: 500; transition: 0.3s; }
+    nav ul li a:hover { color: #ff4f87; }
+
+    /* ===== HEADER ===== */
+    header {
+      width: 100%;
+      background: linear-gradient(135deg, #ff8fb1, #ffd4e2);
+      padding: 80px 10%;
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 40px;
+    }
+    .hero-text { max-width: 550px; }
+    .hero-logo-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: white;
+      padding: 8px 18px 8px 8px;
+      border-radius: 40px;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+    .hero-logo-badge img {
+      width: 35px; height: 35px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+    .hero-logo-badge span {
+      color: #ff4f87;
+      font-weight: 600;
+      font-size: 14px;
+    }
+    .hero-text h1 { font-size: 60px; color: #fff; line-height: 1.1; margin-bottom: 20px; }
+    .hero-text p { color: #fff; font-size: 18px; margin-bottom: 30px; line-height: 1.8; }
+    .hero-text a {
+      text-decoration: none; background: white; color: #ff4f87;
+      padding: 14px 30px; border-radius: 40px;
+      font-weight: 600; transition: 0.3s; display: inline-block;
+    }
+    .hero-text a:hover { background: #ff4f87; color: white; }
+    .hero-image img {
+      width: 420px; max-width: 100%;
+      border-radius: 20px;
+      animation: float 4s ease-in-out infinite;
+      box-shadow: 0 20px 60px rgba(255, 79, 135, 0.3);
+    }
+    @keyframes float {
+      0% { transform: translateY(0px); }
+      50% { transform: translateY(-15px); }
+      100% { transform: translateY(0px); }
+    }
+
+    /* ===== SECTIONS ===== */
+    section { padding: 80px 10%; }
+    .section-title { text-align: center; margin-bottom: 60px; }
+    .section-title h2 { font-size: 42px; color: #ff4f87; margin-bottom: 15px; }
+    .section-title p { color: #777; max-width: 700px; margin: auto; line-height: 1.8; }
+
+    /* ===== PRODUCTS ===== */
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 30px;
+    }
+    .product-card {
+      background: white; border-radius: 25px; overflow: hidden;
+      box-shadow: 0 10px 35px rgba(0,0,0,0.08); transition: 0.4s;
+      display: flex; flex-direction: column;
+    }
+    .product-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 20px 50px rgba(255, 79, 135, 0.15);
+    }
+    .product-card img {
+      width: 100%; height: 320px;
+      object-fit: cover;
+      background: #fff5f8;
+    }
+    .product-content {
+      padding: 25px;
+      display: flex; flex-direction: column;
+      flex-grow: 1;
+    }
+    .product-content h3 { color: #ff4f87; margin-bottom: 8px; font-size: 20px; }
+    .ingredient-tag {
+      display: inline-block;
+      background: #ffe5ef; color: #ff4f87;
+      padding: 4px 12px; border-radius: 20px;
+      font-size: 11px; font-weight: 600;
+      margin-bottom: 12px;
+      align-self: flex-start;
+    }
+    .product-content p {
+      color: #666; font-size: 14px;
+      line-height: 1.8; margin-bottom: 20px;
+      flex-grow: 1;
+    }
+
+    /* ===== BUY BUTTONS ===== */
+    .buy-buttons { display: flex; gap: 10px; }
+    .buy-buttons a {
+      flex: 1; text-decoration: none;
+      padding: 12px 10px; border-radius: 40px;
+      font-weight: 600; font-size: 13px; text-align: center;
+      display: flex; align-items: center; justify-content: center;
+      gap: 6px; transition: 0.3s; cursor: pointer;
+    }
+    .btn-shopee { background: #EE4D2D; color: white; }
+    .btn-shopee:hover { background: #d94425; transform: translateY(-2px); box-shadow: 0 6px 20px rgba(238, 77, 45, 0.35); }
+    .btn-tiktok { background: #010101; color: white; }
+    .btn-tiktok:hover { background: #333; transform: translateY(-2px); box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35); }
+    .btn-shopee i, .btn-tiktok i { font-size: 16px; }
+
+    /* ===== BENEFITS ===== */
+    .benefits { background: linear-gradient(135deg, #ffe5ef, #fff); }
+    .benefit-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 30px;
+    }
+    .benefit-box {
+      background: white; padding: 35px; border-radius: 25px;
+      text-align: center; box-shadow: 0 8px 25px rgba(0,0,0,0.06);
+      transition: 0.3s;
+      position: relative;
+    }
+    .benefit-box:hover { transform: translateY(-8px); box-shadow: 0 15px 40px rgba(255, 79, 135, 0.12); }
+    .benefit-box .icon {
+      width: 70px; height: 70px;
+      background: linear-gradient(135deg, #ff4f87, #ffaac8);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 20px;
+    }
+    .benefit-box .icon i { font-size: 28px; color: white; }
+    .benefit-box h3 { color: #ff4f87; margin-bottom: 10px; font-size: 20px; }
+    .benefit-box p { color: #666; line-height: 1.8; font-size: 14px; }
+
+    /* ===== HALAL BADGE ===== */
+    .benefit-box.halal-box {
+      border: 2px solid #2da44e;
+      background: linear-gradient(135deg, #f0fdf4, #ffffff);
+    }
+    .benefit-box.halal-box::before {
+      content: "HALAL";
+      position: absolute;
+      top: 15px; right: 15px;
+      background: #2da44e; color: white;
+      font-size: 10px; font-weight: 700;
+      padding: 4px 10px; border-radius: 20px;
+      letter-spacing: 1px;
+    }
+    .benefit-box.halal-box .icon.halal-icon {
+      background: linear-gradient(135deg, #2da44e, #5dc97a);
+    }
+    .benefit-box.halal-box h3 { color: #2da44e; }
+    .benefit-box.halal-box:hover { box-shadow: 0 15px 40px rgba(45, 164, 78, 0.2); }
+
+    /* ===== BPOM BADGE ===== */
+    .benefit-box.bpom-box {
+      border: 2px solid #2563eb;
+      background: linear-gradient(135deg, #eff6ff, #ffffff);
+    }
+    .benefit-box.bpom-box::before {
+      content: "BPOM";
+      position: absolute;
+      top: 15px; right: 15px;
+      background: #2563eb; color: white;
+      font-size: 10px; font-weight: 700;
+      padding: 4px 10px; border-radius: 20px;
+      letter-spacing: 1px;
+    }
+    .benefit-box.bpom-box .icon.bpom-icon {
+      background: linear-gradient(135deg, #2563eb, #60a5fa);
+    }
+    .benefit-box.bpom-box h3 { color: #2563eb; }
+    .benefit-box.bpom-box:hover { box-shadow: 0 15px 40px rgba(37, 99, 235, 0.2); }
+
+    /* ===== TESTIMONIALS ===== */
+    .testimonial-wrapper {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 30px;
+    }
+    .testimonial-card {
+      background: white; padding: 35px; border-radius: 25px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.06);
+      transition: 0.3s; border-left: 4px solid #ff4f87;
+    }
+    .testimonial-card:hover { transform: translateY(-5px); }
+    .stars { color: #ffb800; font-size: 18px; margin-bottom: 15px; }
+    .testimonial-card p { color: #666; line-height: 1.8; margin-bottom: 20px; font-style: italic; }
+    .testimonial-card h4 { color: #ff4f87; font-size: 16px; }
+
+    /* ===== CTA ===== */
+    .cta {
+      background: linear-gradient(135deg, #ff4f87, #ff9bbb);
+      text-align: center; border-radius: 30px;
+      color: white; padding: 70px 40px;
+      position: relative;
+    }
+    .cta-logo {
+      width: 90px; height: 90px;
+      border-radius: 50%;
+      margin: 0 auto 20px;
+      background: white;
+      padding: 5px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+    }
+    .cta-logo img {
+      width: 100%; height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+    .cta h2 { font-size: 42px; margin-bottom: 20px; }
+    .cta p { max-width: 700px; margin: 0 auto 30px; line-height: 1.8; }
+    .cta a.cta-btn {
+      text-decoration: none; background: white; color: #ff4f87;
+      padding: 15px 35px; border-radius: 40px;
+      font-weight: 600; display: inline-block; transition: 0.3s;
+    }
+    .cta a.cta-btn:hover { transform: translateY(-3px); box-shadow: 0 10px 30px rgba(0,0,0,0.2); }
+    .social-store {
+      display: flex; justify-content: center; gap: 25px;
+      margin-top: 35px; flex-wrap: wrap;
+    }
+    .social-store a {
+      width: 70px; height: 70px; border-radius: 50%;
+      background: white; display: flex; align-items: center;
+      justify-content: center; text-decoration: none;
+      font-size: 28px; color: #ff4f87; transition: 0.3s;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    }
+    .social-store a:hover { transform: translateY(-8px) scale(1.08); background: #ff4f87; color: white; }
+
+    /* ===== PARTNER ===== */
+    .partner-section { background: linear-gradient(135deg, #fff0f5, #ffffff); }
+    .partner-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 30px; margin-top: 50px;
+    }
+    .partner-card {
+      background: white; border-radius: 25px; padding: 35px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+      transition: 0.3s; text-align: center;
+    }
+    .partner-card:hover { transform: translateY(-10px); box-shadow: 0 20px 50px rgba(255, 79, 135, 0.15); }
+    .partner-card i { font-size: 45px; color: #ff4f87; margin-bottom: 20px; }
+    .partner-card h3 { color: #ff4f87; margin-bottom: 15px; font-size: 22px; }
+    .partner-card p { color: #666; line-height: 1.9; font-size: 14px; }
+    .partner-info {
+      margin-top: 60px; background: white; border-radius: 30px;
+      padding: 50px; box-shadow: 0 10px 35px rgba(0,0,0,0.06);
+    }
+    .partner-info h3 { color: #ff4f87; margin-bottom: 20px; font-size: 30px; }
+    .partner-info ul { margin-top: 20px; padding-left: 0; color: #666; line-height: 2; list-style: none; }
+    .partner-info ul li::before { content: "✓ "; color: #ff4f87; font-weight: 700; }
+    .partner-btn {
+      margin-top: 35px; display: inline-block;
+      text-decoration: none; background: #ff4f87; color: white;
+      padding: 16px 35px; border-radius: 40px;
+      font-weight: 600; transition: 0.3s;
+    }
+    .partner-btn:hover { background: #e63f76; transform: translateY(-3px); }
+
+    /* ===== PROMO ===== */
+    .promo-section { background: linear-gradient(135deg, #ffeff5, #ffffff); }
+    .promo-wrapper {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 35px; margin-top: 50px;
+    }
+    .promo-card {
+      background: white; border-radius: 30px; overflow: hidden;
+      box-shadow: 0 12px 35px rgba(0,0,0,0.08);
+      transition: 0.3s; position: relative;
+    }
+    .promo-card:hover { transform: translateY(-10px); box-shadow: 0 25px 60px rgba(255, 79, 135, 0.15); }
+    .promo-badge {
+      position: absolute; top: 20px; right: 20px;
+      background: #ff4f87; color: white;
+      padding: 10px 18px; border-radius: 30px;
+      font-size: 13px; font-weight: 700;
+      z-index: 2; animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+      100% { transform: scale(1); }
+    }
+    .promo-card img { width: 100%; height: 320px; object-fit: cover; background: #fff5f8; }
+    .promo-content { padding: 30px; }
+    .promo-content h3 { color: #ff4f87; margin-bottom: 15px; font-size: 26px; }
+    .promo-content p { color: #666; line-height: 1.9; margin-bottom: 20px; font-size: 14px; }
+    .price-area { display: flex; align-items: center; gap: 15px; margin-bottom: 25px; }
+    .old-price { text-decoration: line-through; color: #999; font-size: 17px; }
+    .new-price { color: #ff4f87; font-size: 28px; font-weight: 700; }
+    .promo-buttons { display: flex; gap: 10px; }
+    .promo-buttons a {
+      flex: 1; text-align: center; text-decoration: none;
+      padding: 14px; border-radius: 40px;
+      font-weight: 600; transition: 0.3s;
+      display: flex; align-items: center; justify-content: center;
+      gap: 6px; font-size: 13px;
+    }
+
+    /* ===== FOOTER DENGAN LOGO ===== */
+    footer {
+      background: #111; color: #aaa;
+      text-align: center; padding: 50px 30px;
+    }
+    .footer-logo {
+      width: 90px; height: 90px;
+      border-radius: 50%;
+      margin: 0 auto 15px;
+      background: white;
+      padding: 5px;
+      box-shadow: 0 5px 20px rgba(255, 79, 135, 0.3);
+    }
+    .footer-logo img {
+      width: 100%; height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+    footer .footer-brand {
+      color: #ff4f87; font-size: 26px;
+      font-weight: 700; margin-bottom: 5px;
+      letter-spacing: 1px;
+    }
+    footer p { margin-bottom: 5px; font-size: 14px; }
+    .footer-cert {
+      display: inline-flex;
+      gap: 15px;
+      margin-top: 15px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .footer-cert span {
+      background: rgba(255, 79, 135, 0.15);
+      color: #ff8fb1;
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .footer-copyright {
+      margin-top: 25px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      font-size: 13px;
+      color: #777;
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 900px) {
+      header { flex-direction: column; text-align: center; padding: 60px 5%; }
+      .hero-text h1 { font-size: 38px; }
+      .hero-logo-badge { margin: 0 auto 20px; }
+      nav { flex-wrap: wrap; padding: 15px 5%; gap: 10px; }
+      nav ul { flex-wrap: wrap; justify-content: center; gap: 15px; width: 100%; }
+      .cta h2 { font-size: 30px; }
+      .section-title h2 { font-size: 32px; }
+      section { padding: 60px 5%; }
+    }
+    @media (max-width: 600px) {
+      .hero-text h1 { font-size: 30px; }
+      .nav-logo h2 { font-size: 22px; }
+      .nav-logo img { width: 45px; height: 45px; }
+      nav ul { gap: 10px; }
+      nav ul li a { font-size: 13px; }
+      .buy-buttons, .promo-buttons { flex-direction: column; }
+      .partner-info { padding: 30px 25px; }
+      .cta { padding: 50px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== NAVBAR DENGAN LOGO COLLETA ===== -->
+  <nav>
+    <a href="#" class="nav-logo">
+      <img src="https://i.ibb.co.com/20gkybCf/logo.jpg" alt="Colleta Logo">
+      <h2>Colleta</h2>
+    </a>
+    <ul>
+      <li><a href="#products">Products</a></li>
+      <li><a href="#benefits">Benefits</a></li>
+      <li><a href="#testimonials">Testimonials</a></li>
+      <li><a href="#promo">Promo</a></li>
+      <li><a href="#partner">Mitra</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- ===== HERO DENGAN BADGE LOGO ===== -->
+  <header>
+    <div class="hero-text">
+      <div class="hero-logo-badge">
+        <img src="https://i.ibb.co.com/20gkybCf/logo.jpg" alt="Colleta Logo">
+        <span>Nature Beauty • Premium Skincare</span>
+      </div>
+      <h1>Brightly Hydration by Colleta</h1>
+      <p>
+        Premium skincare series untuk membantu kulit tampak lebih cerah,
+        sehat, glowing, dan terhidrasi sempurna setiap hari.
+      </p>
+      <a href="#products">Explore Products ✨</a>
+    </div>
+    <div class="hero-image">
+      <img
+        src="https://i.ibb.co.com/7JX6jsVL/Paket-Lengkap-Whitening.jpg"
+        alt="Colleta Brightly Hydration Series"
+      >
+    </div>
+  </header>
+
+  <!-- ===== PRODUCTS ===== -->
+  <section id="products">
+    <div class="section-title">
+      <h2>Our Products</h2>
+      <p>
+        Brightly Hydration Series — koleksi lengkap skincare premium dengan
+        kandungan aktif Niacinamide, Glycolic Acid, Vitamin C, Collagen,
+        Bakuchiol, dan Pomegranate Extract untuk perawatan kulit menyeluruh.
+      </p>
+    </div>
+
+    <div class="product-grid">
+
+      <div class="product-card">
+        <img src="https://i.ibb.co.com/hFwDRn46/face-wash.png" alt="Brightly Hydration Facial Wash" loading="lazy">
+        <div class="product-content">
+          <h3>Brightly Hydration Facial Wash</h3>
+          <span class="ingredient-tag">Niacinamide • Carica Papaya</span>
+          <p>Sabun cuci muka dengan Niacinamide & Carica Papaya Fruit Extract untuk membersihkan wajah secara lembut sambil menjaga kelembapan kulit. Netto 60 ml.</p>
+          <div class="buy-buttons">
+            <a href="https://shopee.co.id/colleta_store" target="_blank" class="btn-shopee"><i class="fa-solid fa-bag-shopping"></i> Shopee</a>
+            <a href="https://vt.tiktok.com/ZS935hurk/?page=Mall" target="_blank" class="btn-tiktok"><i class="fa-brands fa-tiktok"></i> TikTok Shop</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <img src="https://i.ibb.co.com/218PsVNY/f-ACE-TONER.png" alt="Brightly Hydration Face Toner" loading="lazy">
+        <div class="product-content">
+          <h3>Brightly Hydration Face Toner</h3>
+          <span class="ingredient-tag">Glycolic Acid • Lactic Acid • Niacinamide</span>
+          <p>Toner eksfoliasi lembut dengan Glycolic Acid & Lactic Acid untuk membantu mencerahkan kulit kusam dan menyamarkan noda. Netto 60 ml.</p>
+          <div class="buy-buttons">
+            <a href="https://shopee.co.id/colleta_store" target="_blank" class="btn-shopee"><i class="fa-solid fa-bag-shopping"></i> Shopee</a>
+            <a href="https://vt.tiktok.com/ZS935hurk/?page=Mall" target="_blank" class="btn-tiktok"><i class="fa-brands fa-tiktok"></i> TikTok Shop</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <img src="https://i.ibb.co.com/KcMH7kvy/Serum.jpg" alt="Brightly and Anti-Aging Serum" loading="lazy">
+        <div class="product-content">
+          <h3>Brightly & Anti-Aging Serum</h3>
+          <span class="ingredient-tag">Niacinamide • Hydrolyzed Collagen • Bakuchiol</span>
+          <p>Serum premium dalam botol kaca frosted dengan Niacinamide, Hydrolyzed Collagen Extract, dan Bakuchiol (alternatif retinol alami) untuk menyamarkan tanda penuaan dan mencerahkan wajah. Netto 20 ml.</p>
+          <div class="buy-buttons">
+            <a href="https://shopee.co.id/colleta_store" target="_blank" class="btn-shopee"><i class="fa-solid fa-bag-shopping"></i> Shopee</a>
+            <a href="https://vt.tiktok.com/ZS935hurk/?page=Mall" target="_blank" class="btn-tiktok"><i class="fa-brands fa-tiktok"></i> TikTok Shop</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <img src="https://i.ibb.co.com/HLB8c1sw/Day-Cream.jpg" alt="Brightly Hydration Day Cream" loading="lazy">
+        <div class="product-content">
+          <h3>Brightly Hydration Day Cream</h3>
+          <span class="ingredient-tag">Niacinamide • Hydrolyzed Collagen</span>
+          <p>Krim siang dengan Niacinamide & Hydrolyzed Collagen Extract untuk membantu mencerahkan kulit dan menjaga elastisitas wajah. Netto 15 gr.</p>
+          <div class="buy-buttons">
+            <a href="https://shopee.co.id/colleta_store" target="_blank" class="btn-shopee"><i class="fa-solid fa-bag-shopping"></i> Shopee</a>
+            <a href="https://vt.tiktok.com/ZS935hurk/?page=Mall" target="_blank" class="btn-tiktok"><i class="fa-brands fa-tiktok"></i> TikTok Shop</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <img src="https://i.ibb.co.com/ch2k1gvN/night-cream.png" alt="Brightly Hydration Night Cream" loading="lazy">
+        <div class="product-content">
+          <h3>Brightly Hydration Night Cream</h3>
+          <span class="ingredient-tag">Glycolic Acid • Lactic Acid</span>
+          <p>Krim malam dengan Glycolic Acid & Lactic Acid untuk membantu regenerasi kulit, meratakan warna kulit, dan membuat wajah tampak lebih halus. Netto 15 gr.</p>
+          <div class="buy-buttons">
+            <a href="https://shopee.co.id/colleta_store" target="_blank" class="btn-shopee"><i class="fa-solid fa-bag-shopping"></i> Shopee</a>
+            <a href="https://vt.tiktok.com/ZS935hurk/?page=Mall" target="_blank" class="btn-tiktok"><i class="fa-brands fa-tiktok"></i> TikTok Shop</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <img src="https://i.ibb.co.com/ZCpL32Y/Whats-App-Image-2026-05-11-at-10-07-48.jpg" alt="Brightly Hydration Face Mist" loading="lazy">
+        <div class="product-content">
+          <h3>Brightly Hydration Face Mist</h3>
+          <span class="ingredient-tag">Collagen • Sodium Hyaluronate • Pomegranate</span>
+          <p>Face mist premium dengan Collagen, Sodium Hyaluronate, dan Pomegranate Extract untuk hidrasi instan, menyegarkan wajah, dan memberikan glow alami. Netto 60 ml.</p>
+          <div class="buy-buttons">
+            <a href="https://shopee.co.id/colleta_store" target="_blank" class="btn-shopee"><i class="fa-solid fa-bag-shopping"></i> Shopee</a>
+            <a href="https://vt.tiktok.com/ZS935hurk/?page=Mall" target="_blank" class="btn-tiktok"><i class="fa-brands fa-tiktok"></i> TikTok Shop</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <img src="https://i.ibb.co.com/5XfrMwj9/Whats-App-Image-2026-05-11-at-10-07-26-2.jpg" alt="Brightly Exfoliation Spray" loading="lazy">
+        <div class="product-content">
+          <h3>Brightly Exfoliation Spray</h3>
+          <span class="ingredient-tag">Niacinamide • Vitamin C • Cucumber</span>
+          <p>Spray eksfoliasi praktis dengan Niacinamide, Vitamin C, dan Cucumber Extract untuk membantu mengangkat sel kulit mati & mencerahkan wajah. Netto 60 ml.</p>
+          <div class="buy-buttons">
+            <a href="https://shopee.co.id/colleta_store" target="_blank" class="btn-shopee"><i class="fa-solid fa-bag-shopping"></i> Shopee</a>
+            <a href="https://vt.tiktok.com/ZS935hurk/?page=Mall" target="_blank" class="btn-tiktok"><i class="fa-brands fa-tiktok"></i> TikTok Shop</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <img src="https://i.ibb.co.com/5Wc3cpwh/Whats-App-Image-2026-05-11-at-10-07-44-2.jpg" alt="Brightly Hydration Lotion" loading="lazy">
+        <div class="product-content">
+          <h3>Brightly Hydration Lotion</h3>
+          <span class="ingredient-tag">UV Filter • Cyclopentasiloxane • Collagen</span>
+          <p>Body lotion premium dengan UV Filter & Collagen untuk melindungi kulit dari sinar matahari sekaligus menjaga kelembapan tubuh sepanjang hari. Netto 150 ml.</p>
+          <div class="buy-buttons">
+            <a href="https://shopee.co.id/colleta_store" target="_blank" class="btn-shopee"><i class="fa-solid fa-bag-shopping"></i> Shopee</a>
+            <a href="https://vt.tiktok.com/ZS935hurk/?page=Mall" target="_blank" class="btn-tiktok"><i class="fa-brands fa-tiktok"></i> TikTok Shop</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <img src="https://i.ibb.co.com/rKc7zPGT/cushion.jpg" alt="Luxurious Skincover Cushion" loading="lazy">
+        <div class="product-content">
+          <h3>Luxurious Skincover Cushion</h3>
+          <span class="ingredient-tag">Tersedia Shade: Ivory & Natural</span>
+          <p>Cushion mewah dengan coverage natural & finish dewy untuk tampilan wajah glowing sepanjang hari. Tersedia 2 shade: Ivory & Natural. Netto 15 gr.</p>
+          <div class="buy-buttons">
+            <a href="https://shopee.co.id/colleta_store" target="_blank" class="btn-shopee"><i class="fa-solid fa-bag-shopping"></i> Shopee</a>
+            <a href="https://vt.tiktok.com/ZS935hurk/?page=Mall" target="_blank" class="btn-tiktok"><i class="fa-brands fa-tiktok"></i> TikTok Shop</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <img src="https://i.ibb.co.com/7JX6jsVL/Paket-Lengkap-Whitening.jpg" alt="Exclusive Whitening and Anti-Aging Package" loading="lazy">
+        <div class="product-content">
+          <h3>Exclusive Whitening & Anti-Aging Package</h3>
+          <span class="ingredient-tag">Paket Lengkap 4 Produk</span>
+          <p>Paket eksklusif berisi Facial Wash + Face Toner + Day Cream + Night Cream dalam box premium. Cocok untuk perawatan kulit lengkap dengan harga lebih hemat!</p>
+          <div class="buy-buttons">
+            <a href="https://shopee.co.id/colleta_store" target="_blank" class="btn-shopee"><i class="fa-solid fa-bag-shopping"></i> Shopee</a>
+            <a href="https://vt.tiktok.com/ZS935hurk/?page=Mall" target="_blank" class="btn-tiktok"><i class="fa-brands fa-tiktok"></i> TikTok Shop</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===== BENEFITS ===== -->
+  <section class="benefits" id="benefits">
+    <div class="section-title">
+      <h2>Why Choose Colleta</h2>
+      <p>
+        Formulasi modern dengan bahan aktif berkualitas — Niacinamide,
+        Glycolic Acid, Vitamin C, Collagen, dan Bakuchiol untuk hasil maksimal.
+        <strong>Aman, Halal, dan Terdaftar BPOM.</strong>
+      </p>
+    </div>
+
+    <div class="benefit-grid">
+      <div class="benefit-box">
+        <div class="icon"><i class="fa-solid fa-sun"></i></div>
+        <h3>Brightening</h3>
+        <p>Niacinamide & Vitamin C bantu kulit tampak lebih cerah dan glowing.</p>
+      </div>
+      <div class="benefit-box">
+        <div class="icon"><i class="fa-solid fa-droplet"></i></div>
+        <h3>Hydrating</h3>
+        <p>Sodium Hyaluronate menjaga kelembapan kulit agar tetap lembut.</p>
+      </div>
+      <div class="benefit-box">
+        <div class="icon"><i class="fa-solid fa-seedling"></i></div>
+        <h3>Anti Aging</h3>
+        <p>Bakuchiol & Collagen menjaga elastisitas dan kekenyalan kulit.</p>
+      </div>
+      <div class="benefit-box bpom-box">
+        <div class="icon bpom-icon"><i class="fa-solid fa-shield-halved"></i></div>
+        <h3>BPOM Certified</h3>
+        <p>Produk telah terdaftar BPOM, aman digunakan setiap hari.</p>
+      </div>
+      <div class="benefit-box halal-box">
+        <div class="icon halal-icon"><i class="fa-solid fa-certificate"></i></div>
+        <h3>Halal Certified</h3>
+        <p>Tersertifikasi Halal MUI, aman & nyaman digunakan untuk semua Muslimah.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== TESTIMONIALS ===== -->
+  <section id="testimonials">
+    <div class="section-title">
+      <h2>Customer Reviews</h2>
+      <p>Pengalaman pelanggan setelah menggunakan Brightly Hydration Series.</p>
+    </div>
+
+    <div class="testimonial-wrapper">
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <p>"Anti-Aging Serum-nya the best! Garis halus di sekitar mata mulai memudar setelah 1 bulan pemakaian rutin."</p>
+        <h4>— Rina, Surabaya</h4>
+      </div>
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <p>"Face Mist Colleta segeer banget di kulit, wangi pomegranate-nya juga enak. Wajib repurchase!"</p>
+        <h4>— Dewi, Jakarta</h4>
+      </div>
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <p>"Skincover Cushion shade Natural cocok banget di kulit aku. Coverage natural, gak cakey, hasilnya dewy!"</p>
+        <h4>— Intan, Bandung</h4>
+      </div>
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <p>"Pakai paket lengkap Colleta selama 2 minggu, wajah jadi lebih cerah dan halus. Bekas jerawat juga memudar!"</p>
+        <h4>— Sari, Yogyakarta</h4>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PROMO ===== -->
+  <section class="promo-section" id="promo">
+    <div class="section-title">
+      <h2>Promo & Discount Hari Ini</h2>
+      <p>Dapatkan paket eksklusif Colleta dengan harga spesial. Penawaran terbatas, segera klaim sekarang!</p>
+    </div>
+
+    <div class="promo-wrapper">
+      <div class="promo-card">
+        <div class="promo-badge">HEMAT 30%</div>
+        <img src="https://i.ibb.co.com/7JX6jsVL/Paket-Lengkap-Whitening.jpg" alt="Exclusive Package Promo" loading="lazy">
+        <div class="promo-content">
+          <h3>Exclusive Whitening Package</h3>
+          <p>Paket lengkap 4-in-1: Facial Wash + Face Toner + Day Cream + Night Cream. Hemat sampai 30% untuk perawatan wajah maksimal!</p>
+          <div class="price-area">
+            <span class="old-price">Rp399.000</span>
+            <span class="new-price">Rp249.000</span>
+          </div>
+          <div class="promo-buttons">
+            <a href="https://shopee.co.id/colleta_store" target="_blank" class="btn-shopee"><i class="fa-solid fa-bag-shopping"></i> Shopee</a>
+            <a href="https://vt.tiktok.com/ZS935hurk/?page=Mall" target="_blank" class="btn-tiktok"><i class="fa-brands fa-tiktok"></i> TikTok</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="promo-card">
+        <div class="promo-badge">BEST SELLER</div>
+        <img src="https://i.ibb.co.com/KcMH7kvy/Serum.jpg" alt="Anti-Aging Serum Promo" loading="lazy">
+        <div class="promo-content">
+          <h3>Brightly & Anti-Aging Serum</h3>
+          <p>Serum premium dengan Bakuchiol (alternatif retinol alami) + Hydrolyzed Collagen untuk wajah glowing dan awet muda.</p>
+          <div class="price-area">
+            <span class="old-price">Rp125.000</span>
+            <span class="new-price">Rp85.000</span>
+          </div>
+          <div class="promo-buttons">
+            <a href="https://shopee.co.id/colleta_store" target="_blank" class="btn-shopee"><i class="fa-solid fa-bag-shopping"></i> Shopee</a>
+            <a href="https://vt.tiktok.com/ZS935hurk/?page=Mall" target="_blank" class="btn-tiktok"><i class="fa-brands fa-tiktok"></i> TikTok</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="promo-card">
+        <div class="promo-badge">NEW LAUNCH</div>
+        <img src="https://i.ibb.co.com/rKc7zPGT/cushion.jpg" alt="Skincover Cushion Promo" loading="lazy">
+        <div class="promo-content">
+          <h3>Luxurious Skincover Cushion</h3>
+          <p>Cushion premium dengan finish dewy & coverage natural. Tersedia 2 shade (Ivory & Natural) untuk semua tone kulit.</p>
+          <div class="price-area">
+            <span class="old-price">Rp189.000</span>
+            <span class="new-price">Rp105.000</span>
+          </div>
+          <div class="promo-buttons">
+            <a href="https://shopee.co.id/colleta_store" target="_blank" class="btn-shopee"><i class="fa-solid fa-bag-shopping"></i> Shopee</a>
+            <a href="https://vt.tiktok.com/ZS935hurk/?page=Mall" target="_blank" class="btn-tiktok"><i class="fa-brands fa-tiktok"></i> TikTok</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PARTNER ===== -->
+  <section class="partner-section" id="partner">
+    <div class="section-title">
+      <h2>Menjadi Mitra Colleta</h2>
+      <p>Bangun bisnis skincare bersama Colleta dan dapatkan peluang penghasilan dari produk skincare premium yang sedang berkembang pesat.</p>
+    </div>
+
+    <div class="partner-grid">
+      <div class="partner-card">
+        <i class="fa-solid fa-store"></i>
+        <h3>Reseller</h3>
+        <p>Cocok untuk pemula yang ingin mulai jualan skincare tanpa modal besar.</p>
+      </div>
+      <div class="partner-card">
+        <i class="fa-solid fa-users"></i>
+        <h3>Distributor</h3>
+        <p>Harga khusus & peluang membangun jaringan penjualan di kota Anda.</p>
+      </div>
+      <div class="partner-card">
+        <i class="fa-solid fa-chart-line"></i>
+        <h3>Business Partner</h3>
+        <p>Bangun bisnis jangka panjang dengan dukungan branding & marketing.</p>
+      </div>
+    </div>
+
+    <div class="partner-info">
+      <h3>🌸 Keuntungan Menjadi Mitra Colleta</h3>
+      <ul>
+        <li>Harga khusus reseller dan distributor</li>
+        <li>Produk skincare BPOM & Halal MUI dengan kemasan premium</li>
+        <li>Dukungan konten promosi dan materi marketing siap pakai</li>
+        <li>Peluang penghasilan harian dari penjualan online</li>
+        <li>Dukungan penjualan melalui TikTok Shop dan Shopee</li>
+        <li>Brand skincare premium dengan formulasi modern</li>
+        <li>Potensi repeat order tinggi dari pelanggan</li>
+        <li>Grup support komunitas reseller aktif</li>
+      </ul>
+      <a href="https://wa.me/6282297730878?text=Halo%20Colleta%2C%20saya%20ingin%20mendaftar%20menjadi%20mitra" class="partner-btn">
+        <i class="fa-brands fa-whatsapp"></i> Daftar Menjadi Mitra
+      </a>
+    </div>
+  </section>
+
+  <!-- ===== CTA / CONTACT DENGAN LOGO ===== -->
+  <section id="contact">
+    <div class="cta">
+      <div class="cta-logo">
+        <img src="https://i.ibb.co.com/20gkybCf/logo.jpg" alt="Colleta Logo">
+      </div>
+      <h2>✨ Get Your Healthy Glowing Skin</h2>
+      <p>Dapatkan produk Brightly Hydration Series dari Colleta sekarang dan rasakan perawatan skincare premium setiap hari.</p>
+      <a href="https://wa.me/6282297730878?text=Halo%20Colleta%2C%20saya%20ingin%20konsultasi%20produk" class="cta-btn" target="_blank">
+        <i class="fa-brands fa-whatsapp"></i> Contact WhatsApp
+      </a>
+
+      <div class="social-store">
+        <a href="https://vt.tiktok.com/ZS935hurk/?page=Mall" target="_blank" title="TikTok Shop Colleta">
+          <i class="fa-brands fa-tiktok"></i>
+        </a>
+        <a href="https://shopee.co.id/colleta_store" target="_blank" title="Shopee Colleta">
+          <i class="fa-solid fa-bag-shopping"></i>
+        </a>
+        <a href="https://www.instagram.com/colletaskincare" target="_blank" title="Instagram Colleta">
+          <i class="fa-brands fa-instagram"></i>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER DENGAN LOGO ===== -->
+  <footer>
+    <div class="footer-logo">
+      <img src="https://i.ibb.co.com/20gkybCf/logo.jpg" alt="Colleta Logo">
+    </div>
+    <div class="footer-brand">COLLETA</div>
+    <p>Nature Beauty • Premium Skincare</p>
+    <p>Brightly Hydration Series for Healthy Glowing Skin</p>
+    <div class="footer-cert">
+      <span>✓ BPOM Certified</span>
+      <span>✓ Halal MUI Certified</span>
+    </div>
+    <p class="footer-copyright">© 2026 Colleta Skincare. All Rights Reserved.</p>
+  </footer>
+
+</body>
+</html>
